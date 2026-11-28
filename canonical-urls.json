@@ -1,0 +1,10 @@
+{
+    "spreadsheet" : "https://www.syncfusion.com/spreadsheet-editor-sdk/angular-spreadsheet-editor",
+    "document-editor" : "https://www.syncfusion.com/docx-editor-sdk/angular-docx-editor",
+    "pdfviewer" : "https://www.syncfusion.com/pdf-viewer-sdk/angular-pdf-viewer",
+    "pptx-editor" : "https://www.syncfusion.com/pptx-editor-sdk/angular-pptx-editor",
+    "pdf" : "https://www.syncfusion.com/document-sdk/javascript-pdf-library",
+    "word" : "https://www.syncfusion.com/document-sdk/javascript-word-library",
+    "excel" : "https://www.syncfusion.com/document-sdk/javascript-excel-library",
+    "powerpoint" : "https://www.syncfusion.com/document-sdk/javascript-powerpoint-library"
+}

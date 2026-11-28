@@ -1,0 +1,93 @@
+<div class="control-section collaborative-spreadsheet-control">
+    <div class="collaboration-share-bar">
+        <div class="collaboration-share-message">
+            Copy and share this demo URL with others to collaborate in real time. The link contains a unique session ID that connects all participants to the same workbook.
+        </div>
+        <div class="collaboration-share-action">
+            <button
+                id="collaboration-share-button"
+                #shareButton
+                ejs-button
+                cssClass="e-primary"
+                type="button"
+                (click)="toggleShareTooltip()">
+                Share
+            </button>
+        </div>
+    </div>
+
+    <ejs-tooltip
+        #shareTooltip
+        target="#collaboration-share-button"
+        [content]="shareTooltipTemplate"
+        opensOn="Custom"
+        position="BottomCenter"
+        cssClass="collaboration-share-tooltip"
+        [showTipPointer]="true"
+        [isSticky]="false">
+    </ejs-tooltip>
+
+    <ng-template #shareTooltipTemplate>
+        <div class="collaboration-share-popup">
+            <div class="collaboration-share-popup-text">
+                Copy this URL and share it with others to join the same Spreadsheet session.
+            </div>
+            <div class="collaboration-share-popup-controls">
+                <input
+                    class="e-input collaboration-share-url"
+                    type="text"
+                    [value]="shareUrl"
+                    readonly
+                    aria-label="Collaboration URL"
+                    (focus)="selectShareUrl($event)" />
+                <button
+                    ejs-button
+                    cssClass="e-primary"
+                    type="button"
+                    (click)="copyShareUrl()">
+                    {{ copyButtonText }}
+                </button>
+            </div>
+        </div>
+    </ng-template>
+
+    <ejs-spreadsheet
+        #spreadsheet
+        id="spreadsheet"
+        [sheets]="sheets"
+        [enableCollaborativeEditing]="true"
+        (created)="onCreated()"
+        (actionComplete)="onActionComplete($event)">
+    </ejs-spreadsheet>
+</div>
+
+<!-- custom code start -->
+<div id="action-description">
+    <p>
+        This sample demonstrates real-time collaborative editing in the
+        <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/spreadsheet">Spreadsheet</a>,
+        allowing multiple users to edit the same workbook and view each other's changes and selections.
+    </p>
+</div>
+<div id="description">
+    <p>
+        This sample demonstrates the real-time collaborative editing capability of the Syncfusion Angular Spreadsheet. To enable collaborative editing, set the <code>enableCollaborativeEditing</code> property to <code>true</code> and inject the <code>CollaborativeEditingHandler</code> module into the Spreadsheet. The sample integrates with the <code>@syncfusion/ej2-collaborator</code> package to enable multi-user editing through a WebSocket/SignalR-based collaboration service. The <code>SpreadsheetEditorAdapter</code> provided with this sample acts as a bridge between the Spreadsheet, the collaboration client, and the backend collaboration service.
+    </p>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li><strong>Real-time workbook updates</strong> - Automatically reflects supported changes made by one user in the Spreadsheet instances of all other users connected to the same room.</li>
+        <li><strong>Comprehensive action synchronization</strong> - Synchronizes supported workbook changes across all connected users.</li>
+        <li><strong>User presence and selection</strong> - Displays connected users and highlights their active cell or selected range.</li>
+        <li><strong>Conflict resolution</strong> - Coordinates concurrent changes and applies them in a consistent order.</li>
+    </ul>
+    <p><strong>Documentation Links</strong></p>
+    <ul>
+        <li><a target='_blank' href='https://help.syncfusion.com/document-processing/excel/spreadsheet/angular/collaborative-editing/overview'>Collaborative Editing</a></li>
+    </ul>
+    <p><strong>More Resources</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/spreadsheet/enableCollaborativeEditing"> Enable Collaborative Editing API</a></li>
+        <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/angular-spreadsheet-editor">Angular Spreadsheet Editor Overview</a></li>
+    </ul>
+</div>
+<!-- custom code end -->

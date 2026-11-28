@@ -1,0 +1,127 @@
+/* custom code start*/
+.control-section.spreadsheet-control {
+  height: calc(100vh - 230px);
+  min-height: 550px;
+}
+
+#spreadsheet-maincontent {
+    height: 100%;
+}
+
+.control-section.collaborative-spreadsheet-control .e-spreadsheet {
+    height: calc(100vh - 230px) !important;
+    min-height: 550px !important;
+}
+
+.collaboration-share-bar {
+    align-items: center;
+    background-color: rgb(243, 243, 243);
+    border: 1px solid var(--color-sf-border-light);
+    box-sizing: border-box;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    width: 100%;
+}
+
+.collaboration-share-message {
+    flex: 1 1 auto;
+    line-height: 22px;
+    min-width: 0;
+}
+
+.collaboration-share-action {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+}
+
+.collaboration-share-tooltip.e-tooltip-wrap {
+    max-width: min(520px, calc(100vw - 32px));
+    width: min(520px, calc(100vw - 32px));
+}
+
+.collaboration-share-tooltip .e-tip-content {
+    box-sizing: border-box;
+    overflow: visible;
+    padding: 20px;
+    white-space: normal;
+    width: 100%;
+}
+
+.collaboration-share-popup {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.collaboration-share-popup-text {
+    line-height: 22px;
+    margin-bottom: 16px;
+    text-align: center;
+    white-space: normal;
+}
+
+.collaboration-share-popup-controls {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.collaboration-share-tooltip .collaboration-share-url.e-input {
+    background-color: #fff !important;
+    border: 1px solid #c8c8c8 !important;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: #242424 !important;
+    flex: 1 1 auto;
+    height: 38px;
+    min-width: 0;
+    opacity: 1;
+    padding: 8px 12px;
+    width: 100%;
+    -webkit-text-fill-color: #242424;
+}
+
+.collaboration-share-tooltip .collaboration-share-url.e-input:focus {
+    border-color: #6750a4 !important;
+    box-shadow: 0 0 0 1px #6750a4;
+    outline: none;
+}
+
+.collaboration-share-tooltip .collaboration-share-url.e-input[readonly] {
+    background-color: #fff !important;
+    color: #242424 !important;
+    cursor: text;
+    opacity: 1;
+    -webkit-text-fill-color: #242424;
+}
+
+.collaboration-share-popup-controls .e-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .collaboration-share-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .collaboration-share-action {
+        align-self: flex-end;
+    }
+
+    .collaboration-share-popup-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .collaboration-share-popup-controls .e-btn {
+        width: 100%;
+    }
+}
+/* custom code end*/
