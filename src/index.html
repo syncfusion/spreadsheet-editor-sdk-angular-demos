@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Spreadsheet Editor SDK for Angular</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Essential JS 2 for Angular is a modern JavaScript UI toolkit that has been built from the ground up to be lightweight, responsive, modular and touch friendly. It is written in TypeScript and has no external dependencies.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="manifest" href="./manifest.webmanifest">
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="./styles/material.css" rel="stylesheet" id="themelink" />
+    <link href="./styles/index.css" rel="stylesheet" />
+    <link href="./styles/codemirror/codemirror.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/highlight.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.11.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/core-js/2.4.1/shim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reflect-metadata/0.1.10/Reflect.min.js"></script>
+    <script type="text/javascript">
+        if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"><\/script>');
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.14/moment-timezone-with-data.min.js"><\/script>');
+        }
+    </script>
+</head>
+
+<body class="e-view">
+    <div class="sample-browser e-view">
+        <div class="sb-mobile-overlay sb-hide"></div>
+        <div class="sb-mobile-left-pane sb-hide"></div>
+        <div class="sb-mobile-right-pane sb-hide">
+            <div class="sb-mobile-preference sb-hide"></div>
+            <div class="sb-mobile-prop-pane sb-hide"></div>
+            <div class="sb-mobile-right-pane-close sb-icons"></div>
+        </div>
+        <div id="sample-header" class="sb-header e-view" role="banner">
+            <div class="sb-header-left sb-left sb-table">
+                <div class="sb-header-item sb-table-cell">
+                    <div id="sb-toggle-left" class="sb-slide-nav sb-icons toggle-active sb-icon-Hamburger" aria-label="all controls navigation"></div>
+                </div>
+                <div class="sb-header-item sb-table-cell">
+                    <div id="sb-header-text" class="e-sb-header-text">
+                        <span class="sb-header-text-left">Essential Studio<sup>®</sup> Spreadsheet Editor SDK for</span>
+                        <span class="sb-header-text-right">Angular</span>
+                    </div>
+                </div>
+                <div class="sb-header-item sb-table-cell sb-lang-toggler-wrapper">
+                    <span id="sb-switcher" class="sb-lang-toggler sb-icons sb-icon-Dropdown"></span>
+                </div>
+            </div>
+            <div class="sb-header-right sb-right sb-table">
+                <div class="sb-header-item sb-table-cell">
+                    <div id="header-theme-switcher" class="theme-wrapper">
+                        <div id="sb-theme-text" class="sb-theme-text">
+                            <span class="sb-header-text-left">CHOOSE THEME</span>
+                        </div>
+                        <div class="sb-theme-switcher-wrapper">
+                            <span id="sb-theme-switcher" class="sb-theme-switch sb-icons sb-icon-Dropdown"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-header-item sb-table-cell" id="sb-dark-theme">
+                    <button type="button" class="sb-dark-btn" aria-label="Switch between light and dark theme">
+                        <span id="dark-icon" class="sb-mode-icon" aria-hidden="true">&#9790;</span>
+                        <span id="light-icon" class="sb-mode-icon" aria-hidden="true">&#9728;</span>
+                        <span id="sb-dark-span">DARK</span>
+                    </button>
+                </div>
+                <div class="sb-header-item sb-table-cell sb-search-wrapper">
+                    <div class="sb-search-btn" id="sb-trigger-search">
+                        <span class="sb-settings sb-icons sb-icon-Search"></span>
+                    </div>
+                </div>
+                <div class="sb-header-item sb-table-cell sb-settings-wrapper">
+                    <div class="sb-setting-btn">
+                        <span class="sb-settings sb-icons sb-icon-Settings-Preferences"></span>
+                    </div>
+                </div>
+                <div class="sb-header-item sb-table-cell  sb-header-settings sb-icons"></div>
+                <div class="sb-header-splitter sb-download-splitter"></div>
+                <div class="sb-header-item sb-table-cell sb-download-wrapper">
+                    <a href="https://www.syncfusion.com/downloads/essential-js2" target="_blank">
+                        <button id="download-now" class="sb-download-btn">
+                            <span class="sb-download-text">FREE TRIAL</span>
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div id="sb-popup-section" class="sb-popups">
+            <div id="sb-switcher-popup" class="sb-switch-popup">
+                <ul id="switch-sb">
+                    <li class="sb-current">
+                        <a>Angular</a>
+                    </li>
+                    <li>
+                        <a id="ts">JavaScript</a>
+                    </li>
+                    <li>
+                        <a id="react">React</a>
+                    </li>
+                    <li>
+                        <a id="javascript">JavaScript (ES5)</a>
+                    </li>
+                    <li>
+                        <a id="asp_core">ASP.NET Core</a>
+                    </li>
+                    <li>
+                        <a id="asp_mvc">ASP.NET MVC</a>
+                    </li>
+                    <li>
+                        <a id="vue">Vue</a>
+                    </li>
+                </ul>
+            </div>
+            <div id="theme-switcher-popup" class="sb-theme-popup">
+                <ul id="themelist" class="options">
+                    <li class="e-list" id="material3">
+                        <span class="sb-icons sb-theme-select sb-icon-icon-selection"></span>
+                        <span class="switch-text">Material 3</span>
+                    </li>
+                    <li class="e-list" id="bootstrap5">
+                        <span class="sb-icons sb-theme-select sb-icon-icon-selection"></span>
+                        <span class="switch-text">Bootstrap 5</span>
+                    </li>
+                    <li class="active e-list" id="fluent2">
+                        <span class="sb-icons sb-theme-select sb-icon-icon-selection"></span>
+                        <span class="switch-text">Fluent 2</span>
+                    </li>
+                    <li class="e-list" id="tailwind">
+                        <span class="sb-icons sb-theme-select sb-icon-icon-selection"></span>
+                        <span class="switch-text">Tailwind CSS</span>
+                    </li>
+                </ul>
+                <div class="sb-theme-studio"><a href="https://ej2.syncfusion.com/themestudio/" target="_blank" rel="noopener">Go to Theme Studio</a></div>
+            </div>
+            <div id="settings-popup" class="sb-setting-popup">
+                <div class="sb-setting-header">
+                    <span> Preferences
+                    </span>
+                </div>
+                <div class="sb-setting-content">
+                    <div class="sb-setting-item sb-setting-theme-section">
+                        <div class="setting-label">
+                            <div class="sb-icons sb-setting-icons sb-icon-Palette"></div>
+                            <div class="sb-setting-text">Theme Selection</div>
+                        </div>
+                        <div class="setting-content  setting-theme-change">
+                            <select id="sb-setting-theme" class="sb-setting-theme-select">
+                                <option value="material3">Material 3</option>
+                                <option value="bootstrap5">Bootstrap 5</option>
+                                <option value="fluent2">Fluent 2</option>
+                                <option value="tailwind">Tailwind CSS</option>
+                                <option value="fluent2-highcontrast">Fluent 2 High Contrast</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sb-setting-item" id="mobiledarkswitch">
+                        <div class="setting-label">
+                            <div class="sb-setting-text">Theme Mode</div>
+                        </div>
+                        <div class="setting-content">
+                            <select id="sb-theme-mode" class="sb-setting-theme-select">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sb-setting-item sb-responsive-section">
+                        <div class="setting-label">
+                            <div class="sb-icons sb-setting-icons sb-icon-Responsive"></div>
+                            <div class="sb-setting-text">Mode Selection</div>
+                        </div>
+                        <div class="setting-content btn-group setting-responsive">
+                            <div id="touch" class="sb-responsive-items set-border-radious-touch">Touch</div>
+                            <div id="mouse" class="sb-responsive-items active set-border-radious-mouse">Mouse</div>
+                        </div>
+                    </div>
+                    <div class='sb-setting-item sb-setting-culture'>
+                        <div class='setting-label'>
+                            <div class='sb-icons sb-setting-icons sb-icon-Localization'></div>
+                            <div class='sb-setting-text'>Localization</div>
+                        </div>
+                        <div class='setting-content'>
+                            <select id='sb-setting-culture' class='sb-setting-culture-select'>
+                                <option value="en">English</option>
+                                <option value="de">German - Germany*</option>
+                                <option value="fr-CH">French - Switzerland*</option>
+                                <option value="ar">Arabic*</option>
+                                <option value="zh">Chinese - China*</option>
+                            </select>
+                        </div>
+                        <div class="sb-setting-translate">
+                            <span>* Translated by Google Translator</span>
+                        </div>
+                    </div>
+                    <div class='sb-setting-item sb-setting-currency'>
+                        <div class='setting-label'>
+                            <div class='sb-icons sb-setting-icons sb-icon-Currency'></div>
+                            <div class='sb-setting-text'>Currency</div>
+                        </div>
+                        <div class='setting-content'>
+                            <select id='sb-setting-currency' class='sb-setting-currency-content'>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="AED">AED</option>
+                                <option value="CHF">CHF</option>
+                                <option value="CNY">CNY</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <ng-app class="sb-content e-view"></ng-app>
+    </div>
+
+</body>
+
+</html>
