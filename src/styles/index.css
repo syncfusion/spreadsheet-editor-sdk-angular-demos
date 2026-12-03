@@ -2083,3 +2083,234 @@ body.highcontrast,
   background: #000000;
   color: #ffffff;
 }
+
+/* Dark / light toggle, WCAG button */
+.sb-dark-btn,
+.sb-wcag-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  height: 32px;
+  padding: 0 10px;
+  font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif";
+  font-size: 13px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sb-dark-btn:hover,
+.sb-wcag-btn:hover {
+  background-color: rgb(216, 216, 216);
+}
+
+.sb-dark-btn:focus-visible,
+.sb-wcag-btn:focus-visible {
+  outline: 2px solid #3C78EF;
+  outline-offset: 2px;
+}
+
+.sb-mode-icon {
+  display: none;
+  margin-right: 4px;
+}
+
+.sb-wcag-content p {
+  margin: 0 0 12px;
+}
+
+.sb-wcag-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sb-wcag-table th,
+.sb-wcag-table td {
+  border: 1px solid #c4c4c4;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+/* Dark mode for the sample browser chrome */
+body[class*="-dark"] {
+  --sb-bg: #111827;
+  --sb-surface: #111827;
+  --sb-border: #374151;
+  --sb-text: #f3f4f6;
+  --sb-muted: #9ca3af;
+  --sb-hover: #1f2937;
+  --sb-link: #818cf8;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+}
+
+body[class*="-dark"] .sample-browser,
+body[class*="-dark"] .sb-header,
+body[class*="-dark"] .sb-right-pane,
+body[class*="-dark"] .sb-left-pane,
+body[class*="-dark"] .sb-footer,
+body[class*="-dark"] .sb-content-section,
+body[class*="-dark"] .sb-content-tab,
+body[class*="-dark"] .sb-content-tab-header,
+body[class*="-dark"] .sb-sample-content-area,
+body[class*="-dark"] .sb-mobilefooter,
+body[class*="-dark"] .sb-source-section .e-tab .e-header {
+  background: var(--sb-bg) !important;
+  border-color: var(--sb-border) !important;
+}
+
+body[class*="-dark"] .sb-header { box-shadow: 0 1px 0 var(--sb-border); }
+body[class*="-dark"] .sb-content-section { box-shadow: none; }
+
+body[class*="-dark"] #sb-header-text,
+body[class*="-dark"] .sb-header-text-left,
+body[class*="-dark"] .sb-header-text-right,
+body[class*="-dark"] .sb-theme-text,
+body[class*="-dark"] .sb-sample-text,
+body[class*="-dark"] .sb-dark-btn,
+body[class*="-dark"] .sb-settings,
+body[class*="-dark"] .sb-lang-toggler,
+body[class*="-dark"] #sb-toggle-left,
+body[class*="-dark"] .sb-component-name,
+body[class*="-dark"] .sb-action-description,
+body[class*="-dark"] .sb-action-description *,
+body[class*="-dark"] .description-section,
+body[class*="-dark"] .description-section *,
+body[class*="-dark"] .sb-footer-copyright,
+body[class*="-dark"] .sample-navigation,
+body[class*="-dark"] .sample-navigation button,
+body[class*="-dark"] .sb-icon-Popout,
+body[class*="-dark"] .sb-source-section .e-tab-text {
+  color: var(--sb-text) !important;
+}
+
+body[class*="-dark"] .sb-bread-crumb .sb-bread-crumb-text > div,
+body[class*="-dark"] .sb-bread-crumb .seperator { color: var(--sb-muted) !important; }
+
+body[class*="-dark"] .sb-footer-link,
+body[class*="-dark"] .sb-footer a { color: var(--sb-link) !important; }
+
+/* left navigation */
+body[class*="-dark"] .sb-left-pane .e-listview,
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-item,
+body[class*="-dark"] .sb-left-pane .e-treeview { background: transparent !important; color: var(--sb-text) !important; }
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-item .e-list-text,
+body[class*="-dark"] .sb-left-pane .e-treeview .e-list-text { color: var(--sb-text) !important; }
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-group-item {
+  background: transparent !important;
+  color: var(--sb-muted) !important;
+  text-transform: none;
+  font-weight: 600;
+}
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-group-item .e-list-text { color: var(--sb-muted) !important; }
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-item.e-hover,
+body[class*="-dark"] .sb-left-pane .e-listview .e-list-item.e-active,
+body[class*="-dark"] .sb-left-pane .e-treeview .e-list-item.e-hover > .e-fullrow,
+body[class*="-dark"] .sb-left-pane .e-treeview .e-list-item.e-active > .e-fullrow { background: var(--sb-hover) !important; }
+
+/* demo / documentation / source tabs */
+body[class*="-dark"] .sb-content-tab > .e-tab > .e-tab-header .e-tab-text,
+body[class*="-dark"] .sb-content-tab > .e-tab > .e-tab-header .e-tab-icon { color: var(--sb-text) !important; }
+body[class*="-dark"] .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item.e-active .e-tab-text,
+body[class*="-dark"] .sb-content-tab > .e-tab > .e-tab-header .e-toolbar-item.e-active .e-tab-icon { color: var(--sb-link) !important; }
+body[class*="-dark"] .sb-content-tab > .e-tab > .e-tab-header .e-indicator { background: var(--sb-link) !important; }
+
+/* popups and header buttons */
+body[class*="-dark"] .sb-theme-popup,
+body[class*="-dark"] .sb-switch-popup,
+body[class*="-dark"] .sb-setting-popup {
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-color: var(--sb-border);
+}
+body[class*="-dark"] .sb-theme-popup li,
+body[class*="-dark"] .sb-switch-popup a,
+body[class*="-dark"] .sb-setting-text,
+body[class*="-dark"] .sb-setting-header { color: var(--sb-text); }
+body[class*="-dark"] .sb-theme-popup li:hover,
+body[class*="-dark"] .sb-switch-popup li:hover,
+body[class*="-dark"] .theme-wrapper:hover,
+body[class*="-dark"] .theme-wrapper.active,
+body[class*="-dark"] .sb-search-btn:hover,
+body[class*="-dark"] .sb-setting-btn:hover,
+body[class*="-dark"] .sb-dark-btn:hover { background-color: var(--sb-hover); }
+body[class*="-dark"] .sb-theme-select { color: transparent; }
+body[class*="-dark"] .sb-theme-popup li.active .sb-theme-select { color: var(--sb-text); }
+body[class*="-dark"] .sb-theme-popup li:hover.active .sb-theme-select { color: var(--sb-text); }
+body[class*="-dark"] .sb-theme-studio { border-top-color: var(--sb-border); }
+body[class*="-dark"] .sb-theme-studio a { color: var(--sb-link); }
+body[class*="-dark"] .sb-header-splitter,
+body[class*="-dark"] .sb-toolbar-splitter { border-left-color: var(--sb-border); }
+body[class*="-dark"] .sb-wcag-table th,
+body[class*="-dark"] .sb-wcag-table td { border-color: var(--sb-border); }
+body[class*="-dark"] .sb-wcag-link,
+body[class*="-dark"] .sb-plnr-section { color: var(--sb-link) !important; }
+
+.sb-wcag-link {
+  background: transparent;
+  border: 0;
+  color: #3C78EF;
+  font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif";
+  font-size: 14px;
+  height: 38px;
+  line-height: 35px;
+  padding: 0 17px 0 0;
+  cursor: pointer;
+}
+.sb-wcag-link:hover,
+.sb-wcag-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Edit in StackBlitz matches the WCAG 2.2 link */
+.sb-plnr-section {
+  color: #3C78EF;
+  font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif";
+  font-size: 14px;
+}
+.sb-plnr-section .sb-plnkr-text {
+  font-size: 14px;
+}
+.sb-plnr-section:hover,
+.sb-wcag-link:hover {
+  color: #1783ff;
+  text-decoration: underline;
+}
+.sb-theme-studio {
+  border-top: 1px solid #CCCCCC;
+  margin-top: 8px;
+  padding: 10px 15px 12px;
+  font-size: 14px;
+  font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif";
+}
+.sb-theme-studio a {
+  color: #3C78EF;
+  text-decoration: none;
+}
+.sb-theme-studio a:hover { text-decoration: underline; }
+
+.sb-left-pane-header,
+.sb-home,
+#sb-left-back { display: none !important; }
+
+body[class*="-dark"] code { background: #1f2937 !important; color: #f9a8d4 !important; border: 1px solid #374151; }
+
+.sb-left-pane .e-listview .e-list-group-item,
+.sb-left-pane .e-listview .e-list-group-item .e-list-text,
+#controlList .e-list-group-item .e-list-text {
+  text-transform: none !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Left list starts at the top now that the header and Home block are hidden */
+.sb-control-navigation,
+.sb-control-list-top { top: 0 !important; }
+
+/* Larger previous / next sample buttons */
+.sample-navigation > button { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; }
+.sample-navigation > button .sb-icons { font-size: 24px; }
+.sample-navigation > button:hover { background-color: rgba(60, 120, 239, 0.12); }
+.sample-navigation > button:focus-visible { outline: 2px solid #3C78EF; outline-offset: 1px; }
+#controlList,
+#controlTree,
+.sb-adjust-juggle { top: 0 !important; }

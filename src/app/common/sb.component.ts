@@ -11,6 +11,7 @@ import { Browser, addClass, enableRipple, detach, Animation, AnimationOptions } 
 import { Popup, Tooltip } from '@syncfusion/ej2-popups';
 import { Tab, Accordion } from '@syncfusion/ej2-navigations';
 import { Locale } from './locale-string';
+import { openAccessibilityReport } from './wcag-report';
 import { samplesList } from './samplelist';
 import { LPController, MyWindow } from './lp.component';
 import { ListViewComponent, SelectEventArgs } from '@syncfusion/ej2-angular-lists';
@@ -64,8 +65,8 @@ const sourceHeader: String = '<li class="nav-item {2}" role="presentation"><a cl
 const sourcecontent: String = '<div class="tab-pane {2}" id="{0}" role="tabpanel" {4}><pre><code class="{3}">{1}</code></pre></div>';
 const plnk: string = '<li class="plnk" style="float:right"><a id="plnkr">Open in Plunker</a></li>\n' +
     '<li class="open"><a id="openNew" target="_blank" aria-label="Open new sample"><div class="openIcon e-icons"></div></a></li>';
-const themes: string[] = ['material3', 'bootstrap5', 'fluent2', 'tailwind', 'fluent2-highcontrast', 'highcontrast', 'fluent', 'material3-dark', 'bootstrap5-dark',  'fluent2-dark', 'tailwind-dark', 'fluent-dark'];
-const darkIgnore = ['highcontrast', 'fluent2-highcontrast'];
+const themes: string[] = ['material3', 'bootstrap5', 'fluent2', 'tailwind', 'fluent2-highcontrast', 'material3-dark', 'bootstrap5-dark', 'fluent2-dark', 'tailwind-dark'];
+const darkIgnore = ['fluent2-highcontrast'];
 let selectedTheme: string;
 let themeFlag: boolean = true;
 let slideFlag: boolean = false;
@@ -321,7 +322,7 @@ export class SBController {
         </div>`;
         let plnrTemplate: string = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text" role="presentation">Edit in StackBlitz</span>';
         // tslint:disable-next-line:no-multiple-var-decl
-        let contentToolbarTemplate: string = '<div class="sb-desktop-setting"><button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" class="sb-custom-item sb-plnr-section">' +
+        let contentToolbarTemplate: string = '<div class="sb-desktop-setting"><button id="sb-wcag-btn" type="button" role="tab" aria-haspopup="dialog" class="sb-custom-item sb-wcag-link">WCAG 2.2</button>' + hsplitter + '<button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" class="sb-custom-item sb-plnr-section">' +
             plnrTemplate + '</button>' + hsplitter + openNewTemplate + hsplitter +
             '</div>' + sampleNavigation + '<div class="sb-icons sb-mobile-setting"></div>';
 
@@ -557,6 +558,11 @@ export class SBController {
         this.renderTab();
         this.renderSBPopup();
         this.renderTabToolBar();
+        document.getElementById('sb-wcag-btn').addEventListener('click', () => { const report: Window = window.open('about:blank', '_blank');
+            if (report) {
+                openAccessibilityReport(report, select('.sb-demo-section') as Element);
+            }
+        });
         this.wireEvents();
         this.setResponsive();
 
@@ -644,7 +650,6 @@ export class SBController {
         this.isDarkTheme = darkTheme.includes("-dark");
         hash[1] = darkTheme;
         location.hash = hash.join('/');
-        this.themeDarkButton.style.display = "none";
         location.reload();
     }
 
@@ -729,7 +734,10 @@ export class SBController {
         select('.sb-settings').addEventListener('click', this.onSearchButtonClick.bind(this));
         select('.e-search-overlay').addEventListener('click', this.onSearchOverlayClick.bind(this));
         this.mobileOverlay.addEventListener('click', this.onMobileOverlayClick.bind(this));
-        this.themeDarkButton.addEventListener('click', this.darkSwitch.bind(this));
+        const darkButton: HTMLElement = document.getElementById('sb-dark-theme');
+        if (darkButton) {
+            darkButton.addEventListener('click', this.darkSwitch.bind(this));
+        }
         window.addEventListener('resize', this.onSBResize.bind(this));
         document.addEventListener('click', this.onDocClick.bind(this));
         document.getElementById('themelist').addEventListener('click', this.onChangeTheme.bind(this));
@@ -894,7 +902,7 @@ export class SBController {
           else{
             select('#'+theme.replace('-dark','')).classList.add('active');
          }
-        this.themeDropDown.value = theme; 
+        this.themeDropDown.value = theme.replace('-dark', '');
         document.body.classList.add(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme);
     }
 
@@ -1229,16 +1237,19 @@ function loadTheme(theme: string): void {
         if(document.getElementById('sb-dark-theme')){
         document.getElementById('sb-dark-theme').style.display = "none";
     }
-        document.getElementById("mobiledarkswitch")!.style.display = "none";
+        const mobileSwitch: HTMLElement = document.getElementById('mobiledarkswitch');
+        if (mobileSwitch) {
+            mobileSwitch.style.display = 'none';
+        }
     }
     if(!isMobile){
         if (!theme.includes('-dark')) {
-            document.getElementById('sb-dark-span').innerHTML = "DARK";
-            document.getElementById("dark-icon")!.style.display = "inline-block";    
+            document.getElementById('sb-dark-span').innerHTML = 'DARK';
+            document.getElementById('dark-icon').style.display = 'inline-block';
         }
         else {
-            document.getElementById('sb-dark-span').innerHTML = "LIGHT";
-            document.getElementById("light-icon")!.style.display = "inline-block";
+            document.getElementById('sb-dark-span').innerHTML = 'LIGHT';
+            document.getElementById('light-icon').style.display = 'inline-block';
         }
     } 
     const ajax: Ajax = new Ajax('./styles/' + theme + '.css', 'GET', true);
