@@ -1,0 +1,5 @@
+/* custom code start*/
+.control-section {
+    height: calc(100vh - 230px);
+}
+/* custom code end*/
