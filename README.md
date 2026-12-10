@@ -8,11 +8,24 @@ Angular sample demos showcasing the Syncfusion Spreadsheet Editor SDK.
 
 ## To Run the Samples
 
-1. Install dependencies and start the local server:
+### Step 1: Install Dependencies
 
 ```bash
 npm install
+```
+
+### Step 2: Start the Local Development Server
+
+```bash
 npm run start
 ```
 
-2. Open http://localhost:3000 in your browser to view the demos.
+### Step 3: Open the Samples in Your Browser
+
+Navigate to:
+
+```text
+http://localhost:3000
+```
+
+You can now explore and test the samples locally.
